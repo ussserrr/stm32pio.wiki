@@ -1,11 +1,9 @@
 ### stm32pio --help
 ```
-usage: __main__.py [-h] [--version] [-v] {init,new,generate,status,clean} ...
+usage: stm32pio [-h] [--version] [-v] {init,generate,patch,new,status,clean,gui} ...
 
-Automation of creating and updating STM32CubeMX-PlatformIO projects.
-Requirements: Python 3.6+, STM32CubeMX, Java, PlatformIO CLI. Run 'init'
-command to create config file and set the path to STM32CubeMX and other tools
-(if defaults doesn't work for you)
+Automation of creating and updating STM32CubeMX-PlatformIO projects. Requirements: Python 3.6+, STM32CubeMX, Java, PlatformIO CLI. Visit https://github.com/ussserrr/stm32pio
+for more information. Use 'help' command to take a glimpse on the available functionality
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -15,83 +13,86 @@ optional arguments:
 subcommands:
   valid subcommands
 
-  {init,new,generate,status,clean}
-                        modes of operation
-    init                create config .ini file so you can tweak parameters
-                        before proceeding
-    new                 generate CubeMX code, create PlatformIO project
+  {init,generate,patch,new,status,clean,gui}
+                        available actions
+    init                create config .ini file to check and tweak parameters before proceeding
     generate            generate CubeMX code only
+    patch               tweak the project so the CubeMX and PlatformIO could work together
+    new                 generate CubeMX code, create PlatformIO project, glue them together
     status              get the description of the current project state
-    clean               clean-up the project (delete ALL content of 'path'
-                        except the .ioc file)
+    clean               clean-up the project (delete ALL content of 'path' except an .ioc file)
+    gui                 start the graphical version of the application. All arguments will be passed forward, see its own --help for more information
 ```
 
 ### stm32pio init --help
 ```
-usage: __main__.py init [-h] [-d PROJECT_PATH] [-b BOARD]
-                        [--start-editor EDITOR]
+usage: stm32pio init [-h] [-d PATH] [-b BOARD] [--start-editor EDITOR]
 
 optional arguments:
   -h, --help            show this help message and exit
-  -d PROJECT_PATH, --directory PROJECT_PATH
+  -d PATH, --directory PATH
                         path to the project (current directory, if not given)
   -b BOARD, --board BOARD
                         PlatformIO name of the board
   --start-editor EDITOR
-                        use specified editor to open the PlatformIO project
-                        (e.g. subl, code, atom, etc.)
+                        use specified editor to open the PlatformIO project (e.g. subl, code, atom, etc.)
 ```
 
 ### stm32pio new --help
 ```
-usage: __main__.py new [-h] [-d PROJECT_PATH] [-b BOARD]
-                       [--start-editor EDITOR] [--with-build]
+usage: stm32pio new [-h] [-d PATH] [-b BOARD] [--start-editor EDITOR] [--with-build]
 
 optional arguments:
   -h, --help            show this help message and exit
-  -d PROJECT_PATH, --directory PROJECT_PATH
+  -d PATH, --directory PATH
                         path to the project (current directory, if not given)
   -b BOARD, --board BOARD
                         PlatformIO name of the board
   --start-editor EDITOR
-                        use specified editor to open the PlatformIO project
-                        (e.g. subl, code, atom, etc.)
+                        use specified editor to open the PlatformIO project (e.g. subl, code, atom, etc.)
   --with-build          build the project after generation
 ```
 
 ### stm32pio generate --help
 ```
-usage: __main__.py generate [-h] [-d PROJECT_PATH] [--start-editor EDITOR]
-                            [--with-build]
+usage: stm32pio generate [-h] [-d PATH] [--start-editor EDITOR] [--with-build]
 
 optional arguments:
   -h, --help            show this help message and exit
-  -d PROJECT_PATH, --directory PROJECT_PATH
+  -d PATH, --directory PATH
                         path to the project (current directory, if not given)
   --start-editor EDITOR
-                        use specified editor to open the PlatformIO project
-                        (e.g. subl, code, atom, etc.)
+                        use specified editor to open the PlatformIO project (e.g. subl, code, atom, etc.)
   --with-build          build the project after generation
+```
+
+### stm32pio patch —help
+```
+usage: stm32pio patch [-h] [-d PATH]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -d PATH, --directory PATH
+                        path to the project (current directory, if not given)
 ```
 
 ### stm32pio status --help
 ```
-usage: __main__.py status [-h] [-d PROJECT_PATH]
+usage: stm32pio status [-h] [-d PATH]
 
 optional arguments:
   -h, --help            show this help message and exit
-  -d PROJECT_PATH, --directory PROJECT_PATH
+  -d PATH, --directory PATH
                         path to the project (current directory, if not given)
 ```
 
 ### stm32pio clean --help
 ```
-usage: __main__.py clean [-h] [-d PROJECT_PATH] [-q]
+usage: stm32pio clean [-h] [-d PATH] [-q]
 
 optional arguments:
   -h, --help            show this help message and exit
-  -d PROJECT_PATH, --directory PROJECT_PATH
+  -d PATH, --directory PATH
                         path to the project (current directory, if not given)
-  -q, --quiet           suppress the caution about the content removal (be
-                        sure of what you are doing!)
+  -q, --quiet           suppress the caution about the content removal (be sure of what you are doing!)
 ```
