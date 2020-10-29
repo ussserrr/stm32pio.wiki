@@ -96,3 +96,15 @@ optional arguments:
                         path to the project (current directory, if not given)
   -q, --quiet           suppress the caution about the content removal (be sure of what you are doing!)
 ```
+
+### stm32pio gui —help
+```
+usage: stm32pio gui [-h] [-d PATH] [-b BOARD]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -d PATH, --directory PATH
+                        path to the project (current directory, if not given)
+  -b BOARD, --board BOARD
+                        PlatformIO name of the board
+```
